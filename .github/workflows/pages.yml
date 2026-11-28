@@ -15,12 +15,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+      - name: Verify upstream snapshot
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream=$(cat UPSTREAM_COMMIT)
+          [[ "$upstream" =~ ^[0-9a-f]{40}$ ]]
+          grep -Fq "$upstream" README.md
+          temp=$(mktemp -d)
+          git -C "$temp" init -q
+          git -C "$temp" fetch --depth=1 https://github.com/rnw4512-dev/majick-studies-assets.git "$upstream"
+          git -C "$temp" ls-tree -r FETCH_HEAD app/ | awk '$4 != "app/tests/d669-content.test.ts"' > "$temp/source"
+          git ls-tree -r HEAD app/ | awk '$4 != "app/tests/d669-content.test.ts"' > "$temp/mirror"
+          diff -u "$temp/source" "$temp/mirror"
+          printf 'Upstream commit: %s\n' "$upstream" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -31,6 +46,13 @@ jobs:
       # The source extraction comparison runs in the upstream foundation check.
       - run: npm test -- --exclude tests/d669-content.test.ts
       - run: npm exec vite build -- --base=/Aetheria/
+      - name: Browser regression tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
+      - name: Include release provenance
+        working-directory: .
+        run: cp UPSTREAM_COMMIT app/dist/UPSTREAM_COMMIT
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist

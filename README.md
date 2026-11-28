@@ -1,15 +1,12 @@
-# Aetheria
+# Aetheria — production mirror
 
-The D669 study app for the separate GitHub Pages project site at
-`https://rnw4512-dev.github.io/Aetheria/`.
+Live site: https://rnw4512-dev.github.io/Aetheria/
 
-This snapshot is from `rnw4512-dev/majick-studies-assets` commit `11f92de`.
-The upstream foundation check verifies generated D669 data against the frozen
-legacy sources. This deployment repository contains the rebuilt app and its
-generated content only.
+Single source of truth: [majick-studies-assets/app](https://github.com/rnw4512-dev/majick-studies-assets/tree/main/app). Do not develop app features in this mirror. This release is from [upstream d2f4447](https://github.com/rnw4512-dev/majick-studies-assets/commit/d2f44479c00b015a01a80ad58eb682e350ee1edf). The full SHA is recorded in UPSTREAM_COMMIT. The Pages workflow checks every tracked app file against that exact revision, excluding only app/tests/d669-content.test.ts (the frozen legacy source comparison runs upstream). It checks types, unit tests, production build and browser tests before publishing. Update the manifest and README with every release. No learner data or credentials are copied.
 
-To build with the Pages asset base, run these commands in `app/` with Node 22.12 or later:
+Local build (Node 22.12+):
 
+    cd app
     npm ci
     npm run check
     npm test -- --exclude tests/d669-content.test.ts
