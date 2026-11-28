@@ -3,7 +3,7 @@
 The D669 study app for the separate GitHub Pages project site at
 `https://rnw4512-dev.github.io/Aetheria/`.
 
-This snapshot is from `rnw4512-dev/majick-studies-assets` commit `6932b6c`.
+This snapshot is from `rnw4512-dev/majick-studies-assets` commit `11f92de`.
 The upstream foundation check verifies generated D669 data against the frozen
 legacy sources. This deployment repository contains the rebuilt app and its
 generated content only.
