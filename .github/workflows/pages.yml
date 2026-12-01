@@ -45,11 +45,16 @@ jobs:
       - run: npm run check
       # The source extraction comparison runs in the upstream foundation check.
       - run: npm test -- --exclude tests/d669-content.test.ts
-      - run: npm exec vite build -- --base=/Aetheria/
+      # The shared suite navigates root-relative URLs and requires the storage console.
+      - run: npm run build
       - name: Browser regression tests
         run: |
           npx playwright install --with-deps chromium
           npm run test:browser
+      - name: Build actual Pages artifact
+        run: |
+          npm exec vite build -- --base=/Aetheria/
+          npm run build:storage-console
       - name: Include release provenance
         working-directory: .
         run: cp UPSTREAM_COMMIT app/dist/UPSTREAM_COMMIT
