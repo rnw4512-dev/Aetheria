@@ -3,6 +3,9 @@ name: Publish Aetheria
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/workflows/sync-upstream.yml'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

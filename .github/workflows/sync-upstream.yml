@@ -1,0 +1,54 @@
+name: Synchronize approved upstream release
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-upstream.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: aetheria-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Synchronize exact approved main snapshot
+        shell: bash
+        env:
+          APPROVED: 73b26b8007c66c645ed00ffdc9afc02dca660316
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 https://github.com/rnw4512-dev/majick-studies-assets.git refs/heads/main
+          [[ "$(git rev-parse FETCH_HEAD)" == "$APPROVED" ]] || { echo 'Upstream main changed; review before releasing.'; exit 1; }
+          git rm -r -- app
+          git checkout "$APPROVED" -- app
+          git rm -- app/tests/d669-content.test.ts
+          old=$(cat UPSTREAM_COMMIT)
+          printf '%s\n' "$APPROVED" > UPSTREAM_COMMIT
+          sed -i "s/$old/$APPROVED/g; s/${old:0:7}/${APPROVED:0:7}/g" README.md
+          git add UPSTREAM_COMMIT README.md
+          temp=$(mktemp -d)
+          git ls-tree -r "$APPROVED" app/ | awk '$4 != "app/tests/d669-content.test.ts"' > "$temp/source"
+          git ls-tree -r "$(git write-tree)" app/ > "$temp/mirror"
+          diff -u "$temp/source" "$temp/mirror"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Release approved upstream ${APPROVED:0:7}"
+            git push origin HEAD:main
+          fi
+          printf 'Mirror commit: %s\nUpstream: %s\n' "$(git rev-parse HEAD)" "$APPROVED" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run existing Pages release gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
