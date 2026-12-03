@@ -32,7 +32,7 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$APPROVED" ]] || { echo 'Upstream main changed; review before releasing.'; exit 1; }
           git rm -r -- app
           git checkout "$APPROVED" -- app
-          git rm -- app/tests/d669-content.test.ts
+          git rm -f -- app/tests/d669-content.test.ts
           old=$(cat UPSTREAM_COMMIT)
           printf '%s\n' "$APPROVED" > UPSTREAM_COMMIT
           sed -i "s/$old/$APPROVED/g; s/${old:0:7}/${APPROVED:0:7}/g" README.md
