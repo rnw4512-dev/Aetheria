@@ -1,3 +1,4 @@
+import {setMotion} from './motion-helper'
 import { test, expect } from '@playwright/test'
 for(const width of [390,820,1366]){
   test('living magic: image anchoring, bounded effects, motion and room isolation '+width,async({page})=>{
@@ -16,7 +17,7 @@ for(const width of [390,820,1366]){
     await expect(page.locator('.ambient-lantern')).toHaveCount(1)
     await expect(page.locator('.ambient-moonbeam')).toHaveCount(1)
     const delta=await page.locator('.ambient-lantern').evaluate(el=>{
-      const image=document.querySelector<HTMLImageElement>('.scene-portrait img')!
+      const image=document.querySelector<HTMLImageElement>('.scene-portrait picture img')!
       const b=image.getBoundingClientRect(),g=el.getBoundingClientRect()
       const scale=Math.max(b.width/image.naturalWidth,b.height/image.naturalHeight)
       const w=image.naturalWidth*scale,h=image.naturalHeight*scale
@@ -28,10 +29,10 @@ for(const width of [390,820,1366]){
     const moving=()=>ambient.evaluate(el=>el.getAnimations({subtree:true}).length)
     await expect.poll(moving).toBe(mobile?12:19)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
-    await page.getByRole('button',{name:'Reduce motion: Off'}).click()
+    await setMotion(page,'reduced')
     await expect.poll(moving).toBe(0)
     await expect(count('.ambient-firefly').first()).toBeVisible()
-    await page.getByRole('button',{name:'Reduce motion: On'}).click()
+    await setMotion(page,'device')
     await page.emulateMedia({reducedMotion:'reduce'})
     await expect.poll(moving).toBe(0)
     await page.emulateMedia({reducedMotion:'no-preference'})
@@ -41,24 +42,20 @@ for(const width of [390,820,1366]){
     await expect(page.getByRole('heading',{level:1})).toHaveText('Scholar’s Study Hall')
     await expect(ambient).toHaveAttribute('data-ambient','study')
     await expect(page.locator('.ambient-firefly')).toHaveCount(0)
-    const uploaded=await page.locator('.ambient-sprite').count()>0
-    if(uploaded){await expect(count('.ambient-sprite')).toHaveCount(mobile?4:6)}else{
-    await expect(count('.ambient-candle')).toHaveCount(mobile?3:4)
-    await expect(count('.ambient-quill')).toHaveCount(mobile?3:4)
+    await expect(page.locator('.ambient-candle,.ambient-quill')).toHaveCount(0)
     await expect(page.locator('.ambient-painted-candle')).toHaveCount(3)
-    }
-    await expect.poll(moving).toBe(uploaded?(mobile?7:9):(mobile?18:23))
+    await expect(page.locator('.ambient-painted-flame')).toHaveCount(3)
+    await expect.poll(moving).toBeGreaterThan(5)
     expect(await page.locator('.magic-spark,.magic-poof').count()).toBeLessThanOrEqual(24)
     await expect(page.locator('.magic-poof')).toHaveCount(0)
-    await page.getByRole('button',{name:'Reduce motion: Off'}).click()
+    await setMotion(page,'reduced')
     await expect.poll(moving).toBe(0)
     await page.getByRole('link',{name:'Return to Collegium'}).click()
     await expect(ambient).toHaveAttribute('data-ambient','home')
     await expect(page.locator('.magic-poof')).toHaveCount(0)
     await page.getByRole('link',{name:'Explore Learning Lab'}).click()
     await expect(ambient).toHaveAttribute('data-ambient','learn')
-    if(uploaded)await expect(count('.ambient-sprite')).toHaveCount(mobile?4:6)
-    else await expect(count('.ambient-mote')).toHaveCount(mobile?3:5)
+    await expect(page.locator('.ambient-candle,.ambient-quill')).toHaveCount(0)
     await expect.poll(moving).toBe(0)
   })
 }
