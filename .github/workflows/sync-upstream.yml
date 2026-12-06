@@ -25,7 +25,7 @@ jobs:
       - name: Synchronize exact approved main snapshot
         shell: bash
         env:
-          APPROVED: 3f5b9a8c1b12d04a7cd3f6679c942bacd4810857
+          APPROVED: cab567f39b6b64700659ddbb4744ad920a21a5a8
         run: |
           set -euo pipefail
           git fetch --depth=1 https://github.com/rnw4512-dev/majick-studies-assets.git refs/heads/main
