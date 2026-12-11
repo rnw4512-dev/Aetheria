@@ -2,7 +2,7 @@
 
 Live site: https://rnw4512-dev.github.io/Aetheria/
 
-Single source of truth: [majick-studies-assets/app](https://github.com/rnw4512-dev/majick-studies-assets/tree/main/app). Do not develop app features in this mirror. This release is from [upstream 9c2e5be](https://github.com/rnw4512-dev/majick-studies-assets/commit/9c2e5be02bfdecc101daa22d42c64a1cf7be8831). The full SHA is recorded in UPSTREAM_COMMIT. The Pages workflow checks every tracked app file against that exact revision, excluding only app/tests/d669-content.test.ts (the frozen legacy source comparison runs upstream). It checks types, unit tests, production build and browser tests before publishing. Update the manifest and README with every release. No learner data or credentials are copied.
+Single source of truth: [majick-studies-assets/app](https://github.com/rnw4512-dev/majick-studies-assets/tree/main/app). Do not develop app features in this mirror. This release is from [upstream d3b4987](https://github.com/rnw4512-dev/majick-studies-assets/commit/d3b498748ca0753d6df1ad22a636ce633dbe6494). The full SHA is recorded in UPSTREAM_COMMIT. The Pages workflow checks every tracked app file against that exact revision, excluding only app/tests/d669-content.test.ts (the frozen legacy source comparison runs upstream). It checks types, unit tests, production build and browser tests before publishing. Update the manifest and README with every release. No learner data or credentials are copied.
 
 Local build (Node 22.12+):
 
