@@ -976,7 +976,7 @@
    {
     "id": "top-wine-collared-shirt",
     "name": "Wine collared shirt",
-    "sha256": "6c6fc1ab1d6ebf1c75336c72841ab409ac76071b89831b43c213938ecbd9e4d7",
+    "sha256": "c410cade886d973188e9b1b57c2b7e61b6cb623a2013e542e4b270e51ee524cc",
     "cuff": true
    },
    {
@@ -1000,12 +1000,12 @@
    {
     "id": "vest-navy-double-breasted",
     "name": "Navy double-breasted vest",
-    "sha256": "26c200d00fcc2f217dc32eabdc63f928d0116110ecc89a33b86e606a5285b26f"
+    "sha256": "fc58b2fb923bda5f6cec25ec55b595d4c26728deb8884c7171aa639b2171b6b5"
    },
    {
     "id": "vest-forest-embroidered",
     "name": "Forest embroidered vest",
-    "sha256": "dc18ab32b40bfdf4e89dad7aa246d2afac752ed3bf86023301edf5cebedb727e"
+    "sha256": "20c2d2f61198cf7ff9837622e0a9c8e220d298cb2447cbca92800660f98f16d0"
    },
    {
     "id": "hoodie-black-zip",
@@ -1182,22 +1182,22 @@
    {
     "id": "robe-black-fur",
     "name": "Black fur-collar robe",
-    "sha256": "d4099dd5255cb10c132040158dab7ecbfad111cda189764f68eadb9a678bc085"
+    "sha256": "f62079e7c94e5049e53e285c2644adb10fd596470cbc6e39e5cdb9322547d04f"
    },
    {
     "id": "robe-burgundy-gold",
     "name": "Violet crescent robe",
-    "sha256": "bb6b3d6f9b53370f1fdb174c2032082ff5e77e0c0ec54fd0cc5309caab85a3a8"
+    "sha256": "682940e39455f03a8ff49070c0c68e55af51a7b57b3f170d776c9c00105b5f18"
    },
    {
     "id": "robe-forest-embroidered",
     "name": "Forest embroidered robe",
-    "sha256": "2e2480252ee596cd5c6a842dc53d78d585cfb9c0a102e5dfbfb1588dd13df0e2"
+    "sha256": "fa5d637580faf7007db0dce07fc80222aadf799e7c1d3acfbb7f3b0f521cd423"
    },
    {
     "id": "robe-ivory-fur",
     "name": "Ivory fur robe",
-    "sha256": "95e63aa7f23a67050bcd75ab26f37801621d0c2865efe3ebaa4c1f071ae0ecf6"
+    "sha256": "b92f28f52fac2d37650b8fb98a915ebd4383520f781dc5e4968295b70e2a51c3"
    },
    {
     "id": "robe-plum-embroidered",
@@ -1212,7 +1212,7 @@
    {
     "id": "cloak-purple-fur",
     "name": "Purple fur cloak",
-    "sha256": "c3133bf5d59ff6a1efc232d792cc9b2ac99bf38347877fe19d876c6146c79d3e"
+    "sha256": "dde32f7b02872f945ba74c187dd665d837f33598c22bc87673b8a7d8cca19a56"
    },
    {
     "id": "outerwear-plum-caped-long-coat",
@@ -1222,12 +1222,12 @@
    {
     "id": "outerwear-forest-hooded-cloak",
     "name": "Forest hooded cloak",
-    "sha256": "6d4305be64bd741279eba79bcaf201deec77bbf743d001a70763c0ca94a32921"
+    "sha256": "d9f6752b81940fdf164268bcedbeb46a50c7dc051eca71f930a4aeaf2742898f"
    },
    {
     "id": "outerwear-brown-collared-jacket",
     "name": "Brown collared jacket",
-    "sha256": "2d1a4f0b93d9c47333908674c017ec72eb3caa3fd96306ae4daa5aef9d4dc8ed"
+    "sha256": "9f46be31ba522e8c9680b5617d12bcef3b7e3b5c3643e8f76b9cf251cbc71486"
    },
    {
     "id": "outerwear-forest-cropped-jacket",
@@ -1237,7 +1237,7 @@
    {
     "id": "outerwear-wine-hooded-cloak",
     "name": "Wine hooded cloak",
-    "sha256": "b70ab0464f47cffbd8fd4d44fdf6692d26a221f5396179663a983c0feb044882"
+    "sha256": "9c38951f82384b41907c90d35300bf567892baa8a295d0cd921b13ec805c4981"
    },
    {
     "id": "outerwear-cream-cable-cardigan",
@@ -1252,7 +1252,7 @@
    {
     "id": "outerwear-forest-fur-collar-cape",
     "name": "Forest fur-collar cape",
-    "sha256": "5a2a6321a483ce042aaf1c200cae235b4e08d90626fb00647c45295b62f8235a"
+    "sha256": "72ef456c2c7bd78d9a8a68d7ca7020354d77a699839ec25c6839396853d1e7bf"
    },
    {
     "id": "outerwear-plum-celestial-cloak",
