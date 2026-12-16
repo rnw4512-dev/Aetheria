@@ -31,6 +31,7 @@
   import AtelierRoom from './ui/vault/AtelierRoom.svelte'
   import FocusTools from './ui/focus/FocusTools.svelte'
   import D670Study from './ui/D670Study.svelte'
+  import { avatarLook, hasSavedLook } from './core/avatar'
   let studyCourse=$state<'D669'|'D670'>('D669')
   import D669Study from './ui/d669/D669Study.svelte'
   import { IndexedWorkspaceBackend, LocalWorkspaceStore } from './core/local-workspace'
@@ -68,6 +69,8 @@
   }
   let heading = $state<HTMLHeadingElement>()
   let rewardCue = $state(0)
+  // the scholar stands in every room once a look has been saved in the wardrobe
+  let scholarLook = $derived(workspace && hasSavedLook(workspace.state) ? avatarLook(workspace.state) : null)
   const reactionQueue=new ReactionQueue()
   let roomReaction=$state<RoomReaction>()
   let reactionTimer:ReturnType<typeof setTimeout>|undefined
@@ -180,7 +183,7 @@
       {:else}
         {#if storyView}<header class="room-heading utility-heading story-heading"><h1 id="main-heading" tabindex="-1" bind:this={heading}>The Whispering Library</h1></header>
         {:else}<section class="room-stage" class:home-stage={current === 'home'} aria-labelledby="main-heading">
-          <RoomScene room={current} portrait={true} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} furniture={current==='sanctuary'&&workspace?readFurniture(workspace.state):[]} onFurnitureMove={moveFurniturePiece} reaction={roomReaction?.room===current?roomReaction:undefined}/>
+          <RoomScene room={current} portrait={true} scholar={scholarLook} cheer={rewardCue} guardians={current==='sanctuary'&&workspace?Object.entries(workspace.state.guardians).map(([id,p])=>guardianView(id,p)):[]} toys={current==='sanctuary'&&workspace?habitatToys(workspace.state):{}} furniture={current==='sanctuary'&&workspace?readFurniture(workspace.state):[]} onFurnitureMove={moveFurniturePiece} reaction={roomReaction?.room===current?roomReaction:undefined}/>
           <header class="scene-plaque">
             <h1 id="main-heading" tabindex="-1" bind:this={heading}>{room.name}</h1>
             {#if current === 'home'}<p>Welcome home, Scholar. Your lessons await.</p>{/if}
@@ -211,7 +214,7 @@
           {#if workspace && studyStore}<AtelierRoom bind:this={activePanel} {workspace} store={studyStore} onWorkspace={commitWorkspace} onCorrect={element=>{magic?.poof(element);rewardCue++}}/>{:else if studyError}<p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button>{:else}<p role="status">Opening the Enchanted Atelier…</p>{/if}
         {:else if studying}
           {#if workspace && studyStore}
-            <label>Study course <select bind:value={studyCourse}><option value="D670">D670 — Elementary Literacy Methods</option><option value="D669">D669 — Early Literacy Methods (completed)</option></select></label>
+            <div class="d669-glass d669-controls course-pick"><label>Study course<select bind:value={studyCourse}><option value="D670">D670 — Elementary Literacy Methods</option><option value="D669">D669 — Early Literacy Methods (completed)</option></select></label></div>
             {#if studyCourse==='D670'}<D670Study {workspace} store={studyStore} onWorkspace={commitWorkspace}/>{:else}<D669Study bind:this={activePanel} workspace={workspace} store={studyStore} lab={current === 'learn'} onWorkspace={commitWorkspace} onCorrect={element => { magic?.poof(element); rewardCue++ }}/>{/if}
           {:else if studyError}
             <section class="room-intro"><p role="alert">{studyError}</p><button class="portal" onclick={openStudyWorkspace}>Retry</button></section>
@@ -242,4 +245,4 @@
   }
   .room-back span { font-size: 20px; line-height: .9 }
   .room-back:hover { background: #654d75 }
-  .story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}</style>
+  .story-heading{margin:0;padding:.25rem 0}.story-heading h1{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:0;color:#ffe1a2}:global(main:has(.realm-room .game-card) .room-stage){height:auto;min-height:0;aspect-ratio:auto}:global(main:has(.realm-room .game-card) .room-stage .scene-portrait),:global(main:has(.realm-room .game-card) .room-stage .ambient-scene){display:none}:global(main:has(.realm-room .game-card) .scene-plaque){position:static;padding:.25rem}:global(main:has(.realm-room .game-card) .scene-plaque h1){font-size:1.35rem;margin:0}.course-pick{margin-block:.5rem 0;padding-block:.6rem}.course-pick select{width:100%;min-height:44px;border:1px solid #d9b876;border-radius:.5rem;padding:.45rem;color:#fff1dc;background:#271738;font:inherit}</style>
