@@ -22,6 +22,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 50
+      # Releases are reviewed by Claude before they publish (see AGENTS.md). The commit that set
+      # APPROVED must carry both trailers below, naming this exact upstream commit; otherwise stop.
+      - name: Require a reviewed approval
+        shell: bash
+        env:
+          APPROVED: 5cdbf0ae6327903ce0a1d2846e9d08a19b2bda1b
+        run: |
+          set -euo pipefail
+          msg=$(git log -1 --format=%B -- .github/workflows/sync-upstream.yml)
+          if ! grep -qx 'Reviewed-by: Claude' <<<"$msg" || ! grep -qx "Reviewed-upstream: $APPROVED" <<<"$msg"; then
+            echo "::error::This release was not approved through review. The commit that sets APPROVED must include 'Reviewed-by: Claude' and 'Reviewed-upstream: $APPROVED'. Nothing was published."
+            exit 1
+          fi
       - name: Synchronize exact approved main snapshot
         shell: bash
         env:
