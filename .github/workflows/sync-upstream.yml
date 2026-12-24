@@ -28,7 +28,7 @@ jobs:
       - name: Require a reviewed approval
         shell: bash
         env:
-          APPROVED: c4cc3cd3a1f8d624e29c25de7b25fe8047b3702c
+          APPROVED: 7625939e08613112e88c0c5a0fab29295d16e1e3
         run: |
           set -euo pipefail
           msg=$(git log -1 --format=%B -- .github/workflows/sync-upstream.yml)
@@ -39,7 +39,7 @@ jobs:
       - name: Synchronize exact approved main snapshot
         shell: bash
         env:
-          APPROVED: c4cc3cd3a1f8d624e29c25de7b25fe8047b3702c
+          APPROVED: 7625939e08613112e88c0c5a0fab29295d16e1e3
         run: |
           set -euo pipefail
           git fetch --depth=1 https://github.com/rnw4512-dev/majick-studies-assets.git refs/heads/main
